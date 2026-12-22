@@ -74,6 +74,13 @@ x-default-isaac-lab-environment: &default-isaac-lab-environment
   - ISAACSIM_PATH=${DOCKER_ISAACLAB_PATH}/_isaac_sim
   - OMNI_KIT_ALLOW_ROOT=1
 
+  # Custom Setting for Yutak
+  - LIVESTREAM=1
+  - PUBLIC_IP=${PUBLIC_IP:-127.0.0.1}
+  - ENABLE_CAMERAS=1
+  # Use the second and third physical GPUs (nvidia-smi indices 1 and 2).
+  - CUDA_VISIBLE_DEVICES=0,1
+
 x-default-isaac-lab-deploy: &default-isaac-lab-deploy
   resources:
     reservations:
@@ -105,7 +112,9 @@ services:
     # This is the entrypoint for the container
     entrypoint: bash
     stdin_open: true
+    restart: always
     tty: true
+
 
   # This service adds a ROS2 Humble
   # installation on top of the base image
