@@ -108,6 +108,7 @@ services:
     environment: *default-isaac-lab-environment
     volumes: *default-isaac-lab-volumes
     network_mode: host
+    shm_size: "64g"
     deploy: *default-isaac-lab-deploy
     # This is the entrypoint for the container
     entrypoint: bash

@@ -76,3 +76,6 @@ tests/
 
 # NVIDIA streaming trace logs
 *.etli
+
+
+*.pt
